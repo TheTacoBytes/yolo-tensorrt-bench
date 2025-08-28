@@ -1,8 +1,7 @@
-# build_trt_engine.py
 import tensorrt as trt
 
-ONNX_MODEL = "yolo11n-seg.onnx"
-TRT_ENGINE  = "yolo11n.trt"
+ONNX_MODEL = "../../yolov8n-seg.onnx"
+TRT_ENGINE  = "yolo8n.trt"
 
 logger  = trt.Logger(trt.Logger.INFO)
 builder = trt.Builder(logger)

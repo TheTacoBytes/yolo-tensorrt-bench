@@ -4,14 +4,16 @@ from pathlib import Path
 
 def main(source: Path, output: Path, device: str = 'cuda'):
     # --- 1. Load & export to TensorRT engine if needed ---
-    seg_weights = 'yolo11n-seg.pt'
-    engine_file = Path(seg_weights).stem + '.engine'
-    model = YOLO(seg_weights)                      # load segmentation weights
-    model.fuse()
+    # seg_weights = 'yolo8n-seg.pt'
+    # engine_file = Path(seg_weights).stem + '.engine'
+    engine_file = 'yolov8n-seg.engine'
+
+    # model = YOLO(seg_weights)                      # load segmentation weights
+    # model.fuse()
     # Export engine if it doesn’t exist
     if not Path(engine_file).exists():
         print(f"Exporting TensorRT engine to {engine_file}…")
-        model.export(format='engine')              # yolo11n-seg.engine
+        model.export(format='engine')              # yolo8n-seg.engine
 
     # --- 2. Load the TensorRT engine for inference ---
     trt_model = YOLO(engine_file)                  # load engine (no .to() here!)
@@ -50,9 +52,9 @@ def main(source: Path, output: Path, device: str = 'cuda'):
         out = cv2.cvtColor(annotated, cv2.COLOR_RGB2BGR)
         writer.write(out)
 
-        cv2.imshow('YOLO11-SEG (TensorRT)', out)
-        if cv2.waitKey(1) == 27:
-            break  # ESC
+        # cv2.imshow('YOLO8-SEG (TensorRT)', out)
+        # if cv2.waitKey(1) == 27:
+        #     break  # ESC
 
     cap.release()
     writer.release()
@@ -62,7 +64,7 @@ def main(source: Path, output: Path, device: str = 'cuda'):
     avg = sum(timings)/len(timings) if timings else 0
     print(f'Frames: {frame_idx}, Avg inference: {avg:.1f} ms')
 
-    metrics = output.parent / 'metrics_yolo11_trt.csv'
+    metrics = output.parent / 'metrics_yolo8_trt.csv'
     with open(metrics, 'w', newline='') as f:
         wcsv = csv.writer(f)
         wcsv.writerow(['frame','inference_ms'])
@@ -74,10 +76,10 @@ def main(source: Path, output: Path, device: str = 'cuda'):
 if __name__ == '__main__':
     import argparse
     p = argparse.ArgumentParser(
-        description="Run YOLO11-seg with TensorRT and save performance metrics"
+        description="Run YOLO8-seg with TensorRT and save performance metrics"
     )
-    p.add_argument('--source', type=Path, default=Path('./videos/video.mp4'))
-    p.add_argument('--output', type=Path, default=Path('results/y11_trt_out.mp4'))
+    p.add_argument('--source', type=Path, default=Path('./videos/video.mov'))
+    p.add_argument('--output', type=Path, default=Path('results/y8_trt_out.mp4'))
     p.add_argument('--device', type=str, default='cuda')
     args = p.parse_args()
     main(args.source, args.output, args.device)

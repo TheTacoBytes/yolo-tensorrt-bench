@@ -3,8 +3,8 @@ import cv2, time, csv
 from pathlib import Path
 
 def main(source, output, device='cuda'):
-    # Load YOLO 11 nano instance‐segmentation
-    model = YOLO('yolo11n-seg.pt')  
+    # Load YOLO 8 nano instance‐segmentation
+    model = YOLO('yolov8n-seg.pt')  
     model.fuse()                       # fuse for speed
     model.to(device)
     model.overrides['conf'] = 0.75     # 75% confidence threshold
@@ -40,9 +40,9 @@ def main(source, output, device='cuda'):
         annotated = results.plot()  
         out       = cv2.cvtColor(annotated, cv2.COLOR_RGB2BGR)
         writer.write(out)
-        cv2.imshow('YOLO11 Segmentation', out)
-        if cv2.waitKey(1) == 27:
-            break  # ESC
+        # cv2.imshow('YOLO8 Segmentation', out)
+        # if cv2.waitKey(1) == 27:
+        #     break  # ESC
 
     cap.release()
     writer.release()
@@ -52,7 +52,7 @@ def main(source, output, device='cuda'):
     print(f'Frames: {frame_idx}, Avg inference: {avg:.1f} ms')
 
     # save per‐frame timings
-    metrics = output.parent / 'metrics_yolo11_seg.csv'
+    metrics = output.parent / 'metrics_yolo8_seg.csv'
     with open(metrics, 'w', newline='') as f:
         wcsv = csv.writer(f)
         wcsv.writerow(['frame','ms'])
@@ -64,8 +64,8 @@ def main(source, output, device='cuda'):
 if __name__ == '__main__':
     import argparse
     p = argparse.ArgumentParser()
-    p.add_argument('--source', type=Path, default=Path('./videos/video.mp4'))
-    p.add_argument('--output', type=Path, default=Path('results/y11_seg_out.mp4'))
+    p.add_argument('--source', type=Path, default=Path('./videos/video.mov'))
+    p.add_argument('--output', type=Path, default=Path('results/y8_seg_out.mp4'))
     p.add_argument('--device', type=str, default='cuda')
     args = p.parse_args()
     main(args.source, args.output, args.device)
