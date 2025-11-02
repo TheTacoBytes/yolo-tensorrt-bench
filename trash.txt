@@ -1,0 +1,107 @@
+[2025-11-01T20:53:58.699Z] Dev Containers 0.427.0 over Remote - SSH 0.120.0 in VS Code 1.105.0 (03c265b1adee71ac88f833e065f7bb956b60550a).
+[2025-11-01T20:53:58.699Z] Start: Resolving Remote
+[2025-11-01T20:53:58.709Z] Start: Loading environment from ExecServer
+[2025-11-01T20:53:58.754Z] Stop (45 ms): Loading environment from ExecServer
+[2025-11-01T20:53:58.754Z] Host OS: linux 6.8.12-tegra
+[2025-11-01T20:53:58.754Z] Host CWD: /home/beto/repos/thor-devcontainer-template
+[2025-11-01T20:53:58.754Z] Start: Run: /bin/sh 
+[2025-11-01T20:53:58.895Z] Start: Run in host: echo ~
+[2025-11-01T20:53:59.002Z] /home/beto
+[2025-11-01T20:53:59.002Z] 
+[2025-11-01T20:53:59.002Z] Stop (107 ms): Run in host: echo ~
+[2025-11-01T20:53:59.002Z] Start: Run in host: id -un
+[2025-11-01T20:53:59.099Z] beto
+[2025-11-01T20:53:59.100Z] 
+[2025-11-01T20:53:59.100Z] Stop (98 ms): Run in host: id -un
+[2025-11-01T20:53:59.100Z] Start: Run in host:  (command -v getent >/dev/null 2>&1 && getent passwd 'beto' || grep -E '^beto|^[^:]*:[^:]*:beto:' /etc/passwd || true)
+[2025-11-01T20:53:59.193Z] Stop (93 ms): Run in host:  (command -v getent >/dev/null 2>&1 && getent passwd 'beto' || grep -E '^beto|^[^:]*:[^:]*:beto:' /etc/passwd || true)
+[2025-11-01T20:53:59.194Z] userEnvProbe: loginInteractiveShell (default)
+[2025-11-01T20:53:59.194Z] userEnvProbe: not found in cache
+[2025-11-01T20:53:59.195Z] userEnvProbe shell: /usr/bin/zsh
+[2025-11-01T20:53:59.414Z] Error reading shell environment.
+[2025-11-01T20:53:59.415Z] Command failed: /usr/bin/zsh -lic echo -n 6c4cb995-95d0-4fc3-9eac-07b1aa5a0b2b; cat /proc/self/environ; echo -n 6c4cb995-95d0-4fc3-9eac-07b1aa5a0b2b
+[2025-11-01T20:53:59.559Z] Setting up container for folder or workspace: /home/beto/repos/thor-devcontainer-template
+[2025-11-01T20:53:59.560Z] Host authority: ssh-remote+thor
+[2025-11-01T20:53:59.740Z] Start: Check Docker is running
+[2025-11-01T20:53:59.740Z] Start: Run: docker version
+[2025-11-01T20:53:59.927Z] Client:
+ Version:           28.2.2
+ API version:       1.50
+ Go version:        go1.23.1
+ Git commit:        28.2.2-0ubuntu1~24.04.1
+ Built:             Wed Sep 10 14:16:39 2025
+ OS/Arch:           linux/arm64
+ Context:           default
+
+Server:
+ Engine:
+  Version:          28.2.2
+  API version:      1.50 (minimum version 1.24)
+  Go version:       go1.23.1
+  Git commit:       28.2.2-0ubuntu1~24.04.1
+  Built:            Wed Sep 10 14:16:39 2025
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          1.7.28
+  GitCommit:        
+ runc:
+  Version:          1.3.0-0ubuntu2~24.04.1
+  GitCommit:        
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        
+[2025-11-01T20:53:59.928Z] Stop (188 ms): Run: docker version
+[2025-11-01T20:53:59.928Z] Stop (188 ms): Check Docker is running
+[2025-11-01T20:53:59.929Z] Start: Run: docker volume ls -q
+[2025-11-01T20:54:00.050Z] Stop (121 ms): Run: docker volume ls -q
+[2025-11-01T20:54:00.051Z] Start: Run: docker ps -q -a --filter label=vsch.local.folder=/home/beto/repos/thor-devcontainer-template --filter label=vsch.quality=stable
+[2025-11-01T20:54:00.221Z] Stop (170 ms): Run: docker ps -q -a --filter label=vsch.local.folder=/home/beto/repos/thor-devcontainer-template --filter label=vsch.quality=stable
+[2025-11-01T20:54:00.222Z] Start: Run: docker ps -q -a --filter label=devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --filter label=devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json
+[2025-11-01T20:54:00.358Z] Stop (136 ms): Run: docker ps -q -a --filter label=devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --filter label=devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json
+[2025-11-01T20:54:00.358Z] Start: Run: docker inspect --type container f83708c2c6fa
+[2025-11-01T20:54:00.567Z] Stop (209 ms): Run: docker inspect --type container f83708c2c6fa
+[2025-11-01T20:54:00.568Z] Start: Run: docker ps -q -a --filter label=devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template
+[2025-11-01T20:54:00.789Z] Stop (221 ms): Run: docker ps -q -a --filter label=devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template
+[2025-11-01T20:54:00.790Z] Start: Run: docker inspect --type container f83708c2c6fa
+[2025-11-01T20:54:00.948Z] Stop (158 ms): Run: docker inspect --type container f83708c2c6fa
+[2025-11-01T20:54:00.949Z] Running Dev Containers CLI:   up --container-session-data-folder /tmp/devcontainers-6450a04e-5294-40f3-b951-b643797b0eaf1762030437819 --workspace-folder /home/beto/repos/thor-devcontainer-template --workspace-mount-consistency cached --gpu-availability detect --id-label devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --id-label devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --log-level debug --log-format json --config /home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --default-user-env-probe loginInteractiveShell --mount type=volume,source=vscode,target=/vscode,external=true --skip-post-create --update-remote-user-uid-default on --mount-workspace-git-root --include-configuration --include-merged-configuration
+[2025-11-01T20:54:00.949Z] Start: Checking for Dev Containers CLI
+[2025-11-01T20:54:00.987Z] Stop (38 ms): Checking for Dev Containers CLI
+[2025-11-01T20:54:01.031Z] Start: Run: /home/beto/.vscode-server/cli/servers/Stable-03c265b1adee71ac88f833e065f7bb956b60550a/server/node /home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js up --container-session-data-folder /tmp/devcontainers-6450a04e-5294-40f3-b951-b643797b0eaf1762030437819 --workspace-folder /home/beto/repos/thor-devcontainer-template --workspace-mount-consistency cached --gpu-availability detect --id-label devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --id-label devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --log-level debug --log-format json --config /home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --default-user-env-probe loginInteractiveShell --mount type=volume,source=vscode,target=/vscode,external=true --skip-post-create --update-remote-user-uid-default on --mount-workspace-git-root --include-configuration --include-merged-configuration
+[2025-11-01T20:54:01.335Z] @devcontainers/cli 0.80.1. Node.js v22.19.0. linux 6.8.12-tegra arm64.
+[2025-11-01T20:54:01.335Z] Start: Run: docker buildx version
+[2025-11-01T20:54:01.426Z] Stop (91 ms): Run: docker buildx version
+[2025-11-01T20:54:01.427Z] github.com/docker/buildx 0.21.3 0.21.3-0ubuntu1~24.04.1
+[2025-11-01T20:54:01.427Z] 
+[2025-11-01T20:54:01.427Z] Start: Run: docker -v
+[2025-11-01T20:54:01.452Z] Stop (25 ms): Run: docker -v
+[2025-11-01T20:54:01.452Z] Start: Resolving Remote
+[2025-11-01T20:54:01.456Z] Start: Run: git rev-parse --show-cdup
+[2025-11-01T20:54:01.464Z] Stop (8 ms): Run: git rev-parse --show-cdup
+[2025-11-01T20:54:01.468Z] Start: Run: docker ps -q -a --filter label=devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --filter label=devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json
+[2025-11-01T20:54:01.494Z] Stop (26 ms): Run: docker ps -q -a --filter label=devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --filter label=devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json
+[2025-11-01T20:54:01.495Z] Start: Run: docker inspect --type container f83708c2c6fa
+[2025-11-01T20:54:01.523Z] Stop (28 ms): Run: docker inspect --type container f83708c2c6fa
+[2025-11-01T20:54:01.524Z] Start: Starting container
+[2025-11-01T20:54:01.524Z] Start: Run: docker start f83708c2c6fae3bd334844f8c77d8d32d6d1829f38e6eeced7f4863e95b382c6
+[2025-11-01T20:54:03.724Z] Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running prestart hook #0: exit status 1, stdout: , stderr: Auto-detected mode as 'csv'
+invoking the NVIDIA Container Runtime Hook directly (e.g. specifying the docker --gpus flag) is not supported. Please use the NVIDIA Container Runtime (e.g. specify the --runtime=nvidia flag) instead: unknown
+
+[2025-11-01T20:54:03.724Z] Error: failed to start containers: f83708c2c6fae3bd334844f8c77d8d32d6d1829f38e6eeced7f4863e95b382c6
+
+[2025-11-01T20:54:03.727Z] Stop (2203 ms): Run: docker start f83708c2c6fae3bd334844f8c77d8d32d6d1829f38e6eeced7f4863e95b382c6
+[2025-11-01T20:54:03.727Z] Exit code 1
+[2025-11-01T20:54:03.643Z] Error: Command failed: docker start f83708c2c6fae3bd334844f8c77d8d32d6d1829f38e6eeced7f4863e95b382c6
+[2025-11-01T20:54:03.644Z]     at w6 (/home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js:467:1253)
+[2025-11-01T20:54:03.644Z]     at ax (/home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js:467:997)
+[2025-11-01T20:54:03.644Z]     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2025-11-01T20:54:03.644Z]     at async Y6 (/home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js:484:3842)
+[2025-11-01T20:54:03.644Z]     at async BC (/home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js:484:4957)
+[2025-11-01T20:54:03.644Z]     at async p7 (/home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js:665:202)
+[2025-11-01T20:54:03.644Z]     at async d7 (/home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js:664:14804)
+[2025-11-01T20:54:03.644Z]     at async /home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js:484:1188
+[2025-11-01T20:54:03.664Z] Stop (2633 ms): Run: /home/beto/.vscode-server/cli/servers/Stable-03c265b1adee71ac88f833e065f7bb956b60550a/server/node /home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js up --container-session-data-folder /tmp/devcontainers-6450a04e-5294-40f3-b951-b643797b0eaf1762030437819 --workspace-folder /home/beto/repos/thor-devcontainer-template --workspace-mount-consistency cached --gpu-availability detect --id-label devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --id-label devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --log-level debug --log-format json --config /home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --default-user-env-probe loginInteractiveShell --mount type=volume,source=vscode,target=/vscode,external=true --skip-post-create --update-remote-user-uid-default on --mount-workspace-git-root --include-configuration --include-merged-configuration
+[2025-11-01T20:54:03.665Z] Exit code 1
+[2025-11-01T20:54:03.672Z] Command failed: /home/beto/.vscode-server/cli/servers/Stable-03c265b1adee71ac88f833e065f7bb956b60550a/server/node /home/beto/.vscode-remote-containers/dist/dev-containers-cli-0.427.0/dist/spec-node/devContainersSpecCLI.js up --container-session-data-folder /tmp/devcontainers-6450a04e-5294-40f3-b951-b643797b0eaf1762030437819 --workspace-folder /home/beto/repos/thor-devcontainer-template --workspace-mount-consistency cached --gpu-availability detect --id-label devcontainer.local_folder=/home/beto/repos/thor-devcontainer-template --id-label devcontainer.config_file=/home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --log-level debug --log-format json --config /home/beto/repos/thor-devcontainer-template/.devcontainer/devcontainer.json --default-user-env-probe loginInteractiveShell --mount type=volume,source=vscode,target=/vscode,external=true --skip-post-create --update-remote-user-uid-default on --mount-workspace-git-root --include-configuration --include-merged-configuration
+[2025-11-01T20:54:03.672Z] Exit code 1
